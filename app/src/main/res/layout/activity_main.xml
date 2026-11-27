@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            android:gravity="center"
+            android:text="背單字"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvSummary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textColor="@color/gray_medium"
+            android:layout_marginBottom="16dp" />
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/weekPager"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:layout_marginBottom="32dp" />
+
+        <Button
+            android:id="@+id/btnAddWord"
+            style="@style/BlackButton"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="新建單字" />
+
+        <Button
+            android:id="@+id/btnAllWords"
+            style="@style/OutlineButton"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="所有單字" />
+
+        <Button
+            android:id="@+id/btnFlashcard"
+            style="@style/OutlineButton"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="小卡" />
+
+        <Button
+            android:id="@+id/btnSentenceQuiz"
+            style="@style/OutlineButton"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="句型考試" />
+
+        <Button
+            android:id="@+id/btnWordQuiz"
+            style="@style/OutlineButton"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="單字考試" />
+
+        <Button
+            android:id="@+id/btnWordQuizEn"
+            style="@style/OutlineButton"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="單字考試（英選中）" />
+
+        <Button
+            android:id="@+id/btnArticles"
+            style="@style/OutlineButton"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="片語文章" />
+
+        <Button
+            android:id="@+id/btnBattle"
+            style="@style/OutlineButton"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="連線對戰" />
+
+        <Button
+            android:id="@+id/btnImportExport"
+            style="@style/OutlineButton"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="匯入匯出" />
+
+        <Button
+            android:id="@+id/btnSettings"
+            style="@style/OutlineButton"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:text="設定" />
+
+        <TextView
+            android:id="@+id/tvFooter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:textSize="12sp"
+            android:textColor="@color/gray_medium" />
+
+    </LinearLayout>
+</ScrollView>

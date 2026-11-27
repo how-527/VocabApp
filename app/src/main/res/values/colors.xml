@@ -1,0 +1,8 @@
+<resources>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="gray_dark">#333333</color>
+    <color name="gray_medium">#888888</color>
+    <color name="gray_light">#EEEEEE</color>
+    <color name="gray_border">#CCCCCC</color>
+</resources>
