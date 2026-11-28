@@ -1,41 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- 基本權限 -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- APK 安裝權限 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Android 13 以上通知權限 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
-        android:allowBackup="false"
+        android:name=".VocabApplication"
+		android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/Theme.VocabApp">
+
+        <!-- 主頁 -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
+
+        <!-- 單字功能 -->
         <activity android:name=".AddWordActivity" android:exported="false" />
         <activity android:name=".AllWordsActivity" android:exported="false" />
         <activity android:name=".SelectScopeActivity" android:exported="false" />
         <activity android:name=".FlashcardActivity" android:exported="false" />
         <activity android:name=".QuizActivity" android:exported="false" />
         <activity android:name=".QuizResultActivity" android:exported="false" />
+
+        <!-- 匯入匯出 -->
         <activity android:name=".ExportSelectActivity" android:exported="false" />
         <activity android:name=".ImportSelectActivity" android:exported="false" />
+        <activity android:name=".ImportExportActivity" android:exported="false" />
+
+        <!-- 片語文章 -->
         <activity android:name=".ArticleListActivity" android:exported="false" />
         <activity android:name=".AddArticleActivity" android:exported="false" />
         <activity android:name=".ArticleQuizActivity" android:exported="false" />
-        <activity android:name=".ImportExportActivity" android:exported="false" />
+
+        <!-- 設定 -->
         <activity android:name=".SettingsActivity" android:exported="false" />
+
+        <!-- 版本更新 -->
+        <activity
+            android:name=".VersionActivity"
+            android:exported="false" />
+
+        <!-- 背景下載完成接收器 -->
+        <receiver
+            android:name=".DownloadCompleteReceiver"
+            android:enabled="true"
+            android:exported="false">
+
+            <intent-filter>
+                <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+            </intent-filter>
+
+        </receiver>
+
+        <!-- 連線對戰 -->
         <activity android:name=".BattleMenuActivity" android:exported="false" />
         <activity android:name=".BattleHostSetupActivity" android:exported="false" />
         <activity android:name=".BattleLobbyActivity" android:exported="false" />
         <activity android:name=".BattleGameActivity" android:exported="false" />
         <activity android:name=".BattleResultActivity" android:exported="false" />
+
+        <!-- APK 安全檔案分享 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+
+        </provider>
+
     </application>
 
 </manifest>

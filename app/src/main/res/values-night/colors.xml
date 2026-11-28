@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 深色模式下反轉黑白 -->
+    <color name="black">#FFFFFF</color>
+    <color name="white">#000000</color>
+
+    <!-- OLED 深色配色 -->
+    <color name="gray_dark">#1A1A1A</color>
+    <color name="gray_medium">#A0A0A0</color>
+    <color name="gray_light">#111111</color>
+    <color name="gray_border">#292929</color>
+
+</resources>
