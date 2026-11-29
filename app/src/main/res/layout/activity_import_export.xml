@@ -1,34 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:fitsSystemWindows="true"
-    android:padding="20dp"
-    android:background="@color/white">
+    android:fillViewport="true"
+    android:background="@color/white"
+    android:fitsSystemWindows="true">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="匯入匯出"
-        android:textColor="@color/black"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="24dp" />
-
-    <Button
-        android:id="@+id/btnGoExport"
-        style="@style/BlackButton"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:text="匯出 .txt" />
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <Button
-        android:id="@+id/btnGoImport"
-        style="@style/OutlineButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="匯入 .txt" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="單字管理"
+            android:textColor="@color/black"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
 
-</LinearLayout>
+        <!-- 匯入、匯出按鈕 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="28dp">
+
+            <Button
+                android:id="@+id/btnGoImport"
+                style="@style/BlackButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:text="匯入"
+                android:foreground="@null"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnGoExport"
+                style="@style/OutlineButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:text="匯出"
+                android:foreground="@null"
+                android:stateListAnimator="@null" />
+
+        </LinearLayout>
+
+        <!-- 文字匯入 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="文字匯入"
+            android:textColor="@color/black"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="10dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <EditText
+                android:id="@+id/editImportText"
+                android:layout_width="0dp"
+                android:layout_height="150dp"
+                android:layout_weight="1"
+                android:gravity="top|start"
+                android:padding="12dp"
+                android:background="@drawable/bg_import_text"
+                android:hint="在此貼上 VocabApp TXT 備份內容..."
+                android:textColor="@color/black"
+                android:textColorHint="@color/gray_medium"
+                android:textSize="14sp"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:scrollbars="vertical"
+                android:overScrollMode="ifContentScrolls" />
+
+            <ImageButton
+                android:id="@+id/btnPasteClipboard"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_clipboard"
+                android:scaleType="centerInside"
+                android:padding="10dp"
+                android:contentDescription="讀取剪貼簿並匯入" />
+
+        </LinearLayout>
+
+        <!-- 辨識並匯入 -->
+        <Button
+            android:id="@+id/btnImportText"
+            style="@style/BlackButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:minWidth="160dp"
+            android:text="辨識並匯入" />
+
+    </LinearLayout>
+
+</ScrollView>

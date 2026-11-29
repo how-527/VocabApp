@@ -76,65 +76,94 @@ class FlashcardActivity : AppCompatActivity() {
             VibrateHelper.light(this)
             tts.speak(words[index].word)
         }
+
         btnSpeak.setOnClickListener {
             VibrateHelper.light(this)
             tts.speak(words[index].word)
         }
+
         btnWrong.setOnClickListener {
             VibrateHelper.light(this)
             animateOutAndNext(0, 0f, -cardView.height.toFloat())
         }
+
         btnPartial.setOnClickListener {
             VibrateHelper.light(this)
             animateOutAndNext(1, 0f, cardView.height.toFloat())
         }
+
         btnCorrect.setOnClickListener {
             VibrateHelper.light(this)
             animateOutAndNext(2, cardView.width.toFloat(), 0f)
         }
 
-        gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
-            override fun onDown(e: MotionEvent): Boolean {
-                return true
-            }
+        gestureDetector = GestureDetector(
+            this,
+            object : GestureDetector.SimpleOnGestureListener() {
 
-            override fun onSingleTapUp(e: MotionEvent): Boolean {
-                toggleFlip()
-                return true
-            }
-
-            override fun onFling(
-                e1: MotionEvent,
-                e2: MotionEvent,
-                velocityX: Float,
-                velocityY: Float
-            ): Boolean {
-                // Swiping only does anything once the detail (back) side is showing.
-                if (!flipped || animating) return false
-
-                val diffX = e2.x - e1.x
-                val diffY = e2.y - e1.y
-                val horizontal = abs(diffX) > abs(diffY)
-
-                if (horizontal) {
-                    if (abs(diffX) > 120 && abs(velocityX) > 200) {
-                        val dx = if (diffX > 0) cardView.width.toFloat() else -cardView.width.toFloat()
-                        animateOutAndNext(2, dx, 0f) // left or right = 完全正確
-                        return true
-                    }
-                } else {
-                    if (abs(diffY) > 120 && abs(velocityY) > 200) {
-                        if (diffY < 0) {
-                            animateOutAndNext(0, 0f, -cardView.height.toFloat()) // up = 錯誤
-                        } else {
-                            animateOutAndNext(1, 0f, cardView.height.toFloat()) // down = 部分正確
-                        }
-                        return true
-                    }
+                override fun onDown(e: MotionEvent): Boolean {
+                    return true
                 }
-                return false
+
+                override fun onSingleTapUp(e: MotionEvent): Boolean {
+                    toggleFlip()
+                    return true
+                }
+
+                override fun onFling(
+                    e1: MotionEvent?,
+                    e2: MotionEvent,
+                    velocityX: Float,
+                    velocityY: Float
+                ): Boolean {
+
+                    // 只在卡片背面顯示時允許滑動判斷
+                    if (e1 == null || !flipped || animating) {
+                        return false
+                    }
+
+                    val diffX = e2.x - e1.x
+                    val diffY = e2.y - e1.y
+                    val horizontal = abs(diffX) > abs(diffY)
+
+                    if (horizontal) {
+                        if (abs(diffX) > 120 && abs(velocityX) > 200) {
+                            val dx = if (diffX > 0) {
+                                cardView.width.toFloat()
+                            } else {
+                                -cardView.width.toFloat()
+                            }
+
+                            // 左右滑動 = 完全正確
+                            animateOutAndNext(2, dx, 0f)
+                            return true
+                        }
+                    } else {
+                        if (abs(diffY) > 120 && abs(velocityY) > 200) {
+                            if (diffY < 0) {
+                                // 上滑 = 錯誤
+                                animateOutAndNext(
+                                    0,
+                                    0f,
+                                    -cardView.height.toFloat()
+                                )
+                            } else {
+                                // 下滑 = 部分正確
+                                animateOutAndNext(
+                                    1,
+                                    0f,
+                                    cardView.height.toFloat()
+                                )
+                            }
+
+                            return true
+                        }
+                    }
+
+                    return false
+                }
             }
-        })
+        )
 
         cardView.setOnTouchListener { _, event ->
             gestureDetector.onTouchEvent(event)
@@ -146,6 +175,7 @@ class FlashcardActivity : AppCompatActivity() {
 
     private fun showCard() {
         val w = words[index]
+
         tvProgress.text = "${index + 1} / ${words.size}"
         tvWordFront.text = w.word
         tvWord.text = w.word
@@ -154,7 +184,12 @@ class FlashcardActivity : AppCompatActivity() {
         tvMeaning.text = w.meaning
         tvExample.text = w.example
         tvExampleZh.text = w.exampleZh
-        tvSource.text = if (w.source.isNotBlank()) "來源：${w.source}" else ""
+        tvSource.text = if (w.source.isNotBlank()) {
+            "來源：${w.source}"
+        } else {
+            ""
+        }
+
         flipped = false
         frontView.visibility = View.VISIBLE
         backView.visibility = View.GONE
@@ -163,6 +198,7 @@ class FlashcardActivity : AppCompatActivity() {
 
     private fun toggleFlip() {
         if (animating) return
+
         VibrateHelper.light(this)
         animateFlip()
     }
@@ -170,46 +206,88 @@ class FlashcardActivity : AppCompatActivity() {
     private fun animateFlip() {
         animating = true
         val duration = 150L
+
         cardView.animate()
             .rotationY(90f)
             .setDuration(duration)
             .withEndAction {
                 flipped = !flipped
-                frontView.visibility = if (flipped) View.GONE else View.VISIBLE
-                backView.visibility = if (flipped) View.VISIBLE else View.GONE
+
+                frontView.visibility = if (flipped) {
+                    View.GONE
+                } else {
+                    View.VISIBLE
+                }
+
+                backView.visibility = if (flipped) {
+                    View.VISIBLE
+                } else {
+                    View.GONE
+                }
+
                 cardView.rotationY = -90f
+
                 cardView.animate()
                     .rotationY(0f)
                     .setDuration(duration)
-                    .withEndAction { animating = false }
+                    .withEndAction {
+                        animating = false
+                    }
                     .start()
             }
             .start()
     }
 
-    /** Slides the card off-screen in the given direction, records the result, then loads the next card. */
-    private fun animateOutAndNext(status: Int, dx: Float, dy: Float) {
+    /**
+     * 將卡片滑出畫面、記錄作答結果，再載入下一張卡片。
+     */
+    private fun animateOutAndNext(
+        status: Int,
+        dx: Float,
+        dy: Float
+    ) {
         if (animating) return
+
         animating = true
+
         cardView.animate()
             .translationX(dx)
             .translationY(dy)
             .alpha(0f)
             .setDuration(200)
             .withEndAction {
-                WordStore.updateStatus(this, words[index].id, status)
+
+                WordStore.updateStatus(
+                    this,
+                    words[index].id,
+                    status
+                )
+
                 index++
+
                 cardView.translationX = 0f
                 cardView.translationY = 0f
+
                 if (index >= words.size) {
-                    Toast.makeText(this, "本輪背誦完成！", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        "本輪背誦完成！",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
                     finish()
                 } else {
                     showCard()
+
                     cardView.alpha = 0f
-                    cardView.animate().alpha(1f).setDuration(200).withEndAction {
-                        animating = false
-                    }.start()
+
+                    cardView.animate()
+                        .alpha(1f)
+                        .setDuration(200)
+                        .withEndAction {
+                            animating = false
+                        }
+                        .start()
                 }
             }
             .start()
