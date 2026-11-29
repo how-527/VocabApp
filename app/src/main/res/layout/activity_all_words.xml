@@ -60,7 +60,7 @@
             android:paddingEnd="10dp"
             android:paddingTop="2dp"
             android:paddingBottom="2dp"
-            android:text="▾"
+            android:text="▴"
             android:textSize="12sp"
             android:background="@android:color/transparent" />
 
@@ -71,7 +71,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:visibility="gone"
+        android:visibility="visible"
         android:padding="16dp">
 
         <Button
@@ -112,7 +112,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
-            android:text="▲"
+            android:text="A→Z"
             android:textSize="12sp" />
 
     </LinearLayout>

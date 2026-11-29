@@ -1,3 +1,4 @@
+
 package com.vocab.app
 
 import android.view.LayoutInflater
@@ -12,7 +13,8 @@ import java.util.Locale
 
 class SelectWordAdapter(
     private val words: List<WordEntry>,
-    private val selectedIds: MutableSet<Long>
+    private val selectedIds: MutableSet<Long>,
+    private val onSelectionChanged: (() -> Unit)? = null
 ) : RecyclerView.Adapter<SelectWordAdapter.VH>() {
 
     private val dateFormat = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault())
@@ -27,25 +29,40 @@ class SelectWordAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_word_select, parent, false)
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_word_select, parent, false)
         return VH(view)
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
-        val w = words[position]
-        holder.tvWord.text = w.word
-        holder.tvMeaning.text = w.meaning
-        holder.tvSource.text = if (w.source.isNotBlank()) "來源：${w.source}" else ""
-        holder.tvDateAdded.text = dateFormat.format(Date(w.dateAdded))
-        holder.tvStatus.text = when (w.status) {
+        val word = words[position]
+
+        holder.tvWord.text = word.word
+        holder.tvMeaning.text = word.meaning
+        holder.tvSource.text = if (word.source.isNotBlank()) {
+            "來源：${word.source}"
+        } else {
+            ""
+        }
+        holder.tvDateAdded.text = dateFormat.format(Date(word.dateAdded))
+
+        holder.tvStatus.text = when (word.status) {
             2 -> "已熟悉"
             1 -> "學習中"
             else -> "新字"
         }
+
         holder.checkBox.setOnCheckedChangeListener(null)
-        holder.checkBox.isChecked = selectedIds.contains(w.id)
+        holder.checkBox.isChecked = selectedIds.contains(word.id)
+
         holder.checkBox.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) selectedIds.add(w.id) else selectedIds.remove(w.id)
+            if (isChecked) {
+                selectedIds.add(word.id)
+            } else {
+                selectedIds.remove(word.id)
+            }
+
+            onSelectionChanged?.invoke()
         }
     }
 

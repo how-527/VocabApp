@@ -1,3 +1,4 @@
+
 package com.vocab.app
 
 import android.content.Intent
@@ -35,7 +36,6 @@ class MainActivity : AppCompatActivity() {
         val btnSentenceQuiz: Button = findViewById(R.id.btnSentenceQuiz)
         val btnWordQuiz: Button = findViewById(R.id.btnWordQuiz)
         val btnWordQuizEn: Button = findViewById(R.id.btnWordQuizEn)
-        val btnArticles: Button = findViewById(R.id.btnArticles)
         val btnImportExport: Button = findViewById(R.id.btnImportExport)
         val btnBattle: Button = findViewById(R.id.btnBattle)
         val btnSettings: Button = findViewById(R.id.btnSettings)
@@ -85,10 +85,6 @@ class MainActivity : AppCompatActivity() {
                 intent.putExtra("mode", "word_quiz_en")
                 startActivity(intent)
             }
-        }
-
-        btnArticles.setOnClickListener {
-            startActivity(Intent(this, ArticleListActivity::class.java))
         }
 
         btnBattle.setOnClickListener {
