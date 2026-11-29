@@ -38,22 +38,18 @@ class ImportExportActivity : AppCompatActivity() {
 
         editImportText = findViewById(R.id.editImportText)
 
-        // 檔案匯入
         btnGoImport.setOnClickListener {
             importFileLauncher.launch(arrayOf("*/*"))
         }
 
-        // 檔案匯出
         btnGoExport.setOnClickListener {
             startActivity(Intent(this, ExportSelectActivity::class.java))
         }
 
-        // 讀取剪貼簿並直接匯入
         btnPasteClipboard.setOnClickListener {
             pasteClipboardAndImport()
         }
 
-        // 辨識文字框中的內容
         btnImportText.setOnClickListener {
             importText(editImportText.text.toString())
         }
@@ -66,28 +62,18 @@ class ImportExportActivity : AppCompatActivity() {
             ) as ClipboardManager
 
             if (!clipboard.hasPrimaryClip()) {
-                Toast.makeText(
-                    this,
-                    "剪貼簿是空的",
-                    Toast.LENGTH_SHORT
-                ).show()
+                showToast("剪貼簿是空的")
                 return
             }
 
             val clip: ClipData? = clipboard.primaryClip
-
-            val text = clip
-                ?.getItemAt(0)
+            val text = clip?.getItemAt(0)
                 ?.coerceToText(this)
                 ?.toString()
                 ?: ""
 
             if (text.isBlank()) {
-                Toast.makeText(
-                    this,
-                    "剪貼簿沒有文字內容",
-                    Toast.LENGTH_SHORT
-                ).show()
+                showToast("剪貼簿沒有文字內容")
                 return
             }
 
@@ -95,11 +81,7 @@ class ImportExportActivity : AppCompatActivity() {
             importText(text)
 
         } catch (e: Exception) {
-            Toast.makeText(
-                this,
-                "讀取剪貼簿失敗：${e.message}",
-                Toast.LENGTH_LONG
-            ).show()
+            showToast("讀取剪貼簿失敗：${e.message}")
         }
     }
 
@@ -111,24 +93,17 @@ class ImportExportActivity : AppCompatActivity() {
                 ?.use { it.readText() }
                 ?: ""
 
+            editImportText.setText(text)
             importText(text)
 
         } catch (e: Exception) {
-            Toast.makeText(
-                this,
-                "讀取檔案失敗：${e.message}",
-                Toast.LENGTH_LONG
-            ).show()
+            showToast("讀取檔案失敗：${e.message}")
         }
     }
 
     private fun importText(text: String) {
         if (text.isBlank()) {
-            Toast.makeText(
-                this,
-                "請先輸入或貼上備份內容",
-                Toast.LENGTH_SHORT
-            ).show()
+            showToast("請先輸入或貼上備份內容")
             return
         }
 
@@ -136,29 +111,23 @@ class ImportExportActivity : AppCompatActivity() {
             val result = BackupFileCodec.importFile(text)
 
             if (result.words.isEmpty() && result.articles.isEmpty()) {
-                Toast.makeText(
-                    this,
-                    "沒有辨識到有效的備份內容，請確認格式",
-                    Toast.LENGTH_LONG
-                ).show()
+                showToast("沒有辨識到有效的備份內容，請確認格式")
                 return
             }
 
-            // 匯入文章
             if (result.articles.isNotEmpty()) {
                 val existingArticles = ArticleStore.loadArticles(this)
                 existingArticles.addAll(result.articles)
                 ArticleStore.saveArticles(this, existingArticles)
             }
 
-            // 匯入單字前，先進入原本的勾選畫面
             if (result.words.isNotEmpty()) {
                 ImportBuffer.pendingWords = result.words
 
                 if (result.articles.isNotEmpty()) {
                     Toast.makeText(
                         this,
-                        "已匯入 ${result.articles.size} 篇文章，接著選擇要匯入的單字",
+                        "已讀取 ${result.articles.size} 篇文章，接著選擇要匯入的單字",
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -167,19 +136,19 @@ class ImportExportActivity : AppCompatActivity() {
                     Intent(this, ImportSelectActivity::class.java)
                 )
             } else {
-                Toast.makeText(
-                    this,
-                    "已匯入 ${result.articles.size} 篇文章",
-                    Toast.LENGTH_SHORT
-                ).show()
+                showToast("已匯入 ${result.articles.size} 篇文章")
             }
 
         } catch (e: Exception) {
-            Toast.makeText(
-                this,
-                "辨識失敗：${e.message}",
-                Toast.LENGTH_LONG
-            ).show()
+            showToast("辨識失敗：${e.message}")
         }
+    }
+
+    private fun showToast(message: String) {
+        Toast.makeText(
+            this,
+            message,
+            Toast.LENGTH_LONG
+        ).show()
     }
 }
